@@ -1,0 +1,43 @@
+BEGIN
+    // Initialize counters
+    char_count := 0      // Counts all characters including spaces and point
+    word_count := 0      // Counts words
+    vowel_count := 0     // Counts vowels
+    
+    // Read first character
+    READ character
+    
+    // Process until we reach the point
+    WHILE character ≠ '.' DO
+        // Count this character
+        char_count := char_count + 1
+        
+        // Check if it's a vowel (case insensitive)
+        IF character = 'a' OR character = 'A' OR
+           character = 'e' OR character = 'E' OR
+           character = 'i' OR character = 'I' OR
+           character = 'o' OR character = 'O' OR
+           character = 'u' OR character = 'U' THEN
+            vowel_count := vowel_count + 1
+        END_IF
+        
+        // Check if it's a space (indicating word boundary)
+        IF character = ' ' THEN
+            word_count := word_count + 1
+        END_IF
+        
+        // Read next character
+        READ character
+    END_WHILE
+    
+    // Count the final word (since words = spaces + 1)
+    word_count := word_count + 1
+    
+    // Count the point as a character
+    char_count := char_count + 1
+    
+    // Output results
+    WRITE "Number of characters: ", char_count
+    WRITE "Number of words: ", word_count
+    WRITE "Number of vowels: ", vowel_count
+END
